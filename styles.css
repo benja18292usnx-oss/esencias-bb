@@ -587,12 +587,35 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
 }
 
 .format-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   margin: 2px 0 12px;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 500;
+}
+
+.format-offer-pill {
+  align-items: center;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.format-offer-pill .format-was {
+  letter-spacing: 0.01em;
+}
+
+.format-offer-pill .format-price {
+  font-family: "Cormorant Garamond", "Times New Roman", Times, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gold-3);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .scent-info {
@@ -672,8 +695,8 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  min-height: 46px;
-  padding: 8px 14px;
+  min-height: 58px;
+  padding: 10px 14px;
   border-radius: 14px;
   border: 1px solid rgba(196, 163, 90, 0.28);
   background: rgba(255, 250, 243, 0.55);
@@ -684,6 +707,43 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
 .format-btn .format-name {
   font-size: 0.86rem;
   font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+
+.format-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  line-height: 1.15;
+}
+
+.offer-badge {
+  display: inline-block;
+  font-family: Outfit, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--gold-3);
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.format-was {
+  font-family: Outfit, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .format-btn .format-price {
@@ -922,7 +982,7 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
   details.menu:not([open]) .menu-panel { display: flex !important; }
 }
 
-.format-pill { min-height: 1.2em; }
+.format-pill { min-height: 0; }
 
 /* Real-photo bottles cropped from the Instagram reference */
 .bottle-photo {
