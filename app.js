@@ -6,25 +6,23 @@
 const WHATSAPP_NUMBER = "5492915277169";
 
 const FORMATS = [
-  { id: "spray",   name: "Home Spray 250 ml",          short: "Home Spray",          price: "$9.990" },
-  { id: "diffuser",name: "Difusor con varillas",       short: "Difusor",             price: "$10.499" },
-  { id: "pocket",  name: "Spray de cartera / textil",  short: "Spray de cartera",    price: "$5.999" }
+  { id: "spray",   name: "Home Spray 250 ml",          short: "Home Spray",          price: "$9.990",  was: "$25.999" },
+  { id: "diffuser",name: "Difusor con varillas",       short: "Difusor",             price: "$10.499", was: "$29.999" },
+  { id: "pocket",  name: "Spray de cartera / textil",  short: "Spray de cartera",    price: "$5.999",  was: "$19.999" }
 ];
 
-const COMPARE_AT = "$25.999";
-
-function offerMarkup(price, extraClass) {
+function offerMarkup(format, extraClass) {
   return (
     '<span class="format-offer' + (extraClass ? " " + extraClass : "") + '">' +
       '<span class="offer-badge">Oferta limitada</span>' +
-      '<span class="format-was">' + COMPARE_AT + "</span>" +
-      '<span class="format-price">' + price + "</span>" +
+      '<span class="format-was">' + format.was + "</span>" +
+      '<span class="format-price">' + format.price + "</span>" +
     "</span>"
   );
 }
 
 function formatLabel(format) {
-  return format.name + ", oferta limitada, " + format.price + ", precio anterior " + COMPARE_AT;
+  return format.name + ", oferta limitada, " + format.price + ", precio anterior " + format.was;
 }
 
 const FORMAT_ORDER = FORMATS.map((f) => f.id);
@@ -357,7 +355,7 @@ function slideHTML(s, index) {
     return (
       '<button type="button" class="format-btn' + (fi === 0 ? " is-on" : "") + '" data-format="' + f.id + '" aria-pressed="' + (fi === 0 ? "true" : "false") + '" aria-label="' + formatLabel(f) + '">' +
         '<span class="format-name">' + f.name + "</span>" +
-        offerMarkup(f.price) +
+        offerMarkup(f) +
       "</button>"
     );
   }).join("");
@@ -372,7 +370,7 @@ function slideHTML(s, index) {
         '<button type="button" class="bottle-stage" data-format="spray" aria-label="Cambiar formato de ' + s.name + '. Ahora Home Spray 250 ml.">' +
           bottleMarkup(s, index === 0) +
         "</button>" +
-        '<p class="format-pill"><span class="pill-format">Home Spray 250 ml</span>' + offerMarkup(FORMATS[0].price, "format-offer-pill") + "</p>" +
+        '<p class="format-pill"><span class="pill-format">Home Spray 250 ml</span>' + offerMarkup(FORMATS[0], "format-offer-pill") + "</p>" +
         '<div class="scent-info">' +
           "<p>" + s.description + "</p>" +
           '<div class="notes">' +
@@ -605,7 +603,7 @@ function setFormat(slide, formatId, mist) {
   stage.setAttribute("data-format", format.id);
   stage.setAttribute("aria-label", "Cambiar formato de " + scent.name + ". Ahora " + formatLabel(format) + ".");
   const pill = slide.querySelector(".format-pill");
-  if (pill) pill.innerHTML = '<span class="pill-format">' + format.name + "</span>" + offerMarkup(format.price, "format-offer-pill");
+  if (pill) pill.innerHTML = '<span class="pill-format">' + format.name + "</span>" + offerMarkup(format, "format-offer-pill");
   slide.querySelectorAll(".format-btn").forEach(function (btn) {
     const on = btn.getAttribute("data-format") === format.id;
     btn.classList.toggle("is-on", on);
