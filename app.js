@@ -6,9 +6,9 @@
 const WHATSAPP_NUMBER = "5492915277169";
 
 const FORMATS = [
-  { id: "spray",   name: "Home Spray 250 ml",          short: "Home Spray",          price: "$9.990",  was: "$25.999" },
-  { id: "diffuser",name: "Difusor con varillas",       short: "Difusor",             price: "$10.499", was: "$29.999" },
-  { id: "pocket",  name: "Spray de cartera / textil",  short: "Spray de cartera",    price: "$5.999",  was: "$19.999" }
+  { id: "spray",   name: "Home Spray 250 ml",          short: "Home Spray",          price: "$9.990",  was: "$19.999" },
+  { id: "diffuser",name: "Difusor con varillas",       short: "Difusor",             price: "$10.499", was: "$22.599" },
+  { id: "pocket",  name: "Spray de cartera / textil",  short: "Spray de cartera",    price: "$5.999",  was: "$10.999" }
 ];
 
 function offerMarkup(format, extraClass) {
