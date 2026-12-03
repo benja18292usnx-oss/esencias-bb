@@ -388,6 +388,21 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
   font-weight: 300;
 }
 
+.launch-offer {
+  display: inline-block;
+  margin: 2px 0 8px;
+  font-family: Outfit, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--gold-3);
+  padding: 4px 12px;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+
 .carousel {
   position: relative;
   overflow: hidden;
@@ -605,10 +620,6 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
   text-transform: none;
 }
 
-.format-offer-pill .format-was {
-  letter-spacing: 0.01em;
-}
-
 .format-offer-pill .format-price {
   font-family: "Cormorant Garamond", "Times New Roman", Times, serif;
   font-size: 1.15rem;
@@ -725,7 +736,7 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
   font-family: Outfit, "Segoe UI", Roboto, sans-serif;
   font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--paper);
   background: var(--gold-3);
@@ -735,15 +746,10 @@ h1, h2, h3, .scent-name, .slogan, .brand-name, .monogram, .brand-mark {
   white-space: nowrap;
 }
 
-.format-was {
-  font-family: Outfit, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: var(--muted);
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+.format-btn .offer-badge {
+  white-space: normal;
+  text-align: right;
+  max-width: 10.5rem;
 }
 
 .format-btn .format-price {

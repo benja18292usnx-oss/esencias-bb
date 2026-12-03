@@ -6,23 +6,22 @@
 const WHATSAPP_NUMBER = "5492915277169";
 
 const FORMATS = [
-  { id: "spray",   name: "Home Spray 250 ml",          short: "Home Spray",          price: "$9.990",  was: "$19.999" },
-  { id: "diffuser",name: "Difusor con varillas",       short: "Difusor",             price: "$10.499", was: "$22.599" },
-  { id: "pocket",  name: "Spray de cartera / textil",  short: "Spray de cartera",    price: "$5.999",  was: "$10.999" }
+  { id: "spray",   name: "Home Spray 250 ml",          short: "Home Spray",          price: "$9.990" },
+  { id: "diffuser",name: "Difusor con varillas",       short: "Difusor",             price: "$10.499" },
+  { id: "pocket",  name: "Spray de cartera / textil",  short: "Spray de cartera",    price: "$5.999" }
 ];
 
 function offerMarkup(format, extraClass) {
   return (
     '<span class="format-offer' + (extraClass ? " " + extraClass : "") + '">' +
-      '<span class="offer-badge">Oferta limitada</span>' +
-      '<span class="format-was">' + format.was + "</span>" +
+      '<span class="offer-badge">Oferta de lanzamiento</span>' +
       '<span class="format-price">' + format.price + "</span>" +
     "</span>"
   );
 }
 
 function formatLabel(format) {
-  return format.name + ", oferta limitada, " + format.price + ", precio anterior " + format.was;
+  return format.name + ", oferta de lanzamiento, " + format.price;
 }
 
 const FORMAT_ORDER = FORMATS.map((f) => f.id);
